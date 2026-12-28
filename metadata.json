@@ -1,0 +1,6 @@
+{
+  "name": "Xiao Generate HMAC",
+  "description": "Offline admin utility to compute local HMAC-SHA256 signatures from Xiao Ai challenge data without storing or transmitting secrets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

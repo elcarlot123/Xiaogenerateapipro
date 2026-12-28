@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Xiao Generate HMAC — Layout Preview</title>
+<style>
+:root{color-scheme:light dark;--bg:#f5f4fa;--surface:#fff;--ink:#191923;--muted:#686875;--primary:#5146a5;--outline:#d7d5e1;--soft:#eeecf8}
+@media(prefers-color-scheme:dark){:root{--bg:#121219;--surface:#201f29;--ink:#f4f1fa;--muted:#b9b5c5;--primary:#c5baff;--outline:#494653;--soft:#302d40}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,Arial,sans-serif}
+.phone{max-width:430px;margin:22px auto;padding:16px}
+.top{display:flex;align-items:center;gap:13px;padding:8px 4px 20px}
+.logo{width:46px;height:46px;border-radius:15px;background:var(--soft);display:grid;place-items:center;color:var(--primary);font-size:23px}
+h1{font-size:20px;margin:0;font-weight:750}.sub{font-size:11px;letter-spacing:1.4px;color:var(--muted);font-weight:700}
+.card{background:var(--surface);border:1px solid var(--outline);border-radius:22px;padding:17px;margin:0 0 14px;box-shadow:0 2px 7px #00000008}
+.heading{font-size:13px;letter-spacing:.7px;font-weight:800;margin:0 0 13px}
+label{display:block;color:var(--muted);font-size:12px;font-weight:650;margin:0 0 7px}
+.field{border:1px solid var(--outline);border-radius:13px;padding:13px 14px;min-height:49px;display:flex;align-items:center;justify-content:space-between;color:var(--muted);background:transparent}
+.textarea{min-height:92px;white-space:pre-line;align-items:flex-start}
+.hint{font-size:12px;color:var(--muted);margin:8px 1px 0}
+button{border:0;border-radius:14px;padding:13px 16px;font-weight:750;font-size:13px;letter-spacing:.25px}
+.secondary{background:var(--soft);color:var(--primary)}.primary{background:var(--primary);color:white;width:100%;min-height:52px;font-size:14px}.copy{background:var(--soft);color:var(--primary);width:100%;margin-top:10px}
+.status{display:flex;justify-content:space-between;gap:10px;padding:8px 0;font-size:13px}.ok{color:#16834b;font-weight:750}
+.result{font:12px/1.6 ui-monospace,monospace;overflow-wrap:anywhere;color:var(--ink);background:var(--bg);border:1px solid var(--outline);border-radius:12px;padding:13px}
+.footer{text-align:center;color:var(--muted);font-size:11px;padding:8px 0 22px}
+.note{font-size:11px;color:var(--muted);margin-top:12px}
+</style>
+</head>
+<body>
+<main class="phone">
+  <header class="top">
+    <div class="logo">⌁</div>
+    <div><h1>Xiao Generate HMAC</h1><div class="sub">ADMIN SIGNATURE TOOL</div></div>
+  </header>
+
+  <section class="card">
+    <h2 class="heading">1 · ADMIN HMAC SECRET</h2>
+    <label>ADMIN_HMAC_SECRET</label>
+    <div class="field"><span>Masukkan secret admin</span><span>◉</span></div>
+    <p class="hint">Secret hanya diproses secara lokal dan tidak dikirim ke server.</p>
+  </section>
+
+  <section class="card">
+    <h2 class="heading">2 · CHALLENGE DATA</h2>
+    <label>PASTE DATA FROM XIAO AI</label>
+    <div class="field textarea">challenge_hex=...
+nonce=...</div>
+    <button class="secondary" style="margin-top:11px;width:100%">▣ &nbsp; PASTE &amp; PARSE</button>
+    <p class="hint">Tempel dua baris yang disalin dari APK Xiao Ai.</p>
+    <div style="margin-top:13px">
+      <div class="status"><span>Challenge (128 hex)</span><span class="ok">Menunggu input</span></div>
+      <div class="status"><span>Nonce (24 hex)</span><span class="ok">Menunggu input</span></div>
+      <div class="status"><span>Format</span><strong>Belum siap</strong></div>
+    </div>
+  </section>
+
+  <button class="primary" disabled style="opacity:.55">GENERATE SIGNATURE</button>
+
+  <section class="card" style="margin-top:14px">
+    <h2 class="heading">3 · HMAC-SHA256 SIGNATURE</h2>
+    <div class="result">Signature 64 karakter hex akan tampil di sini.</div>
+    <button class="copy" disabled>COPY SIGNATURE</button>
+    <p class="note">Hasil lokal bukan bukti bahwa Cloudflare Worker sudah menerima atau memverifikasinya.</p>
+  </section>
+
+  <button class="secondary" style="width:100%">CLEAR ALL</button>
+  <footer class="footer">Local generation · HMAC-SHA256<br>Xiao Ai Admin Utility</footer>
+</main>
+</body>
+</html>
