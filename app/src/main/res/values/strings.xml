@@ -1,27 +1,27 @@
 <resources>
     <string name="app_name">Xiao Generate HMAC</string>
-    <string name="app_subtitle">ADMIN SIGNATURE TOOL</string>
+    <string name="app_subtitle">OFFLINE HMAC TOOL · OWNER &amp; TENANT ADMIN</string>
     <string name="app_logo_description">Xiao Generate HMAC security emblem</string>
-    <string name="local_only_badge">OFFLINE · FLAG_SECURE</string>
+    <string name="local_only_badge">OFFLINE · NO NETWORK</string>
 
     <!-- Section 1: Secret -->
     <string name="section_secret_title">1 · ADMIN HMAC SECRET</string>
-    <string name="label_secret">ADMIN_HMAC_SECRET</string>
+    <string name="label_secret">SECRET SESUAI ROLE</string>
     <string name="placeholder_secret">Masukkan secret admin</string>
-    <string name="helper_secret">Secret hanya diproses secara lokal dan tidak dikirim ke server.</string>
+    <string name="helper_secret">Platform Owner: gunakan ADMIN_HMAC_SECRET. Tenant Admin: gunakan admin_hmac_secret milik tenant tersebut. Secret hanya diproses lokal dan tidak dikirim ke server.</string>
     <string name="action_show_secret">Tampilkan secret</string>
     <string name="action_hide_secret">Sembunyikan secret</string>
 
     <!-- Section 2: Challenge Data -->
     <string name="section_challenge_title">2 · CHALLENGE DATA</string>
-    <string name="label_challenge_input">PASTE DATA FROM XIAO AI</string>
+    <string name="label_challenge_input">PASTE DATA DARI APK MULTI AI</string>
     <string name="placeholder_challenge_input">challenge_hex=…\nnonce=…</string>
     <string name="action_paste_parse">PASTE &amp; PARSE</string>
-    <string name="helper_challenge_input">Tempel dua baris yang disalin dari APK Xiao Ai.</string>
-    <string name="label_parsed_challenge">CHALLENGE_HEX (128 HEX)</string>
-    <string name="label_parsed_nonce">NONCE (24 HEX)</string>
-    <string name="label_status_challenge">Challenge (128 hex)</string>
-    <string name="label_status_nonce">Nonce (24 hex)</string>
+    <string name="helper_challenge_input">Tempel challenge_hex dan nonce dari APK Multi AI. Untuk Tenant Admin, challenge_id tetap disimpan/dikirim oleh Multi AI dan tidak dimasukkan ke perhitungan HMAC.</string>
+    <string name="label_parsed_challenge">CHALLENGE_HEX (64 HEX)</string>
+    <string name="label_parsed_nonce">NONCE (32 HEX)</string>
+    <string name="label_status_challenge">Challenge (64 hex)</string>
+    <string name="label_status_nonce">Nonce (32 hex)</string>
     <string name="label_status_format">Format</string>
     <string name="status_waiting">Menunggu input</string>
     <string name="status_valid">VALID</string>
@@ -40,13 +40,13 @@
     <string name="placeholder_signature">Signature 64 karakter hex akan tampil di sini.</string>
     <string name="action_copy_signature">COPY SIGNATURE</string>
     <string name="action_signature_copied">Signature disalin ke clipboard.</string>
-    <string name="result_disclaimer">Hasil lokal bukan bukti bahwa Cloudflare Worker sudah menerima atau memverifikasinya. (NEEDS BACKEND VERIFICATION)</string>
+    <string name="result_disclaimer">Hasil lokal bukan bukti bahwa Cloudflare Worker sudah menerima atau memverifikasinya. Kembali ke APK Multi AI untuk mengirim hasil verifikasi.</string>
     <string name="label_signature_meta">64 hex lowercase · UTF-8 HMAC-SHA256</string>
 
     <!-- Security Info Dialog -->
     <string name="action_security_info">Informasi keamanan &amp; protokol</string>
     <string name="dialog_security_title">Keamanan &amp; Protokol</string>
-    <string name="dialog_security_body">• Perhitungan dilakukan 100% lokal (tanpa izin INTERNET).\n• Pesan UTF-8: CHALLENGE_HEX:NONCE tanpa newline.\n• Secret dibersihkan otomatis saat aplikasi ditutup atau dihentikan (onStop) dan saat CLEAR ALL ditekan.\n• FLAG_SECURE aktif: screenshot &amp; preview recent apps diblokir untuk melindungi secret.\n• Backup aplikasi dinonaktifkan.\n• Jika backend saat ini mengirim secret permanen ke APK klien, hal tersebut merupakan risiko kritis—secret admin hanya boleh dipegang administrator/server.\n• Protokol Worker tetap berstatus NEEDS BACKEND VERIFICATION hingga dicocokkan dengan kode Worker aktual.</string>
+    <string name="dialog_security_body">• Perhitungan dilakukan 100% lokal (tanpa izin INTERNET).\n• Pesan UTF-8: CHALLENGE_HEX:NONCE tanpa newline.\n• Input tidak dihapus otomatis saat aplikasi masuk background. Gunakan CLEAR ALL jika ingin menghapusnya secara manual.\n• Android tetap dapat menghentikan proses aplikasi karena keterbatasan memori; data yang hanya tersimpan di memori tidak dijamin bertahan setelah proses dihentikan.\n• Backup aplikasi dinonaktifkan.\n• Platform Owner menggunakan secret owner; Tenant Admin menggunakan secret khusus tenant. Jangan membagikan atau menanam secret tenant ke APK buyer.\n• challenge_id Tenant Admin bukan bagian dari pesan HMAC dan harus tetap ditangani oleh APK Multi AI.</string>
     <string name="action_close">Tutup</string>
 
     <!-- Parser & Validation Messages -->
@@ -57,9 +57,9 @@
     <string name="err_missing_challenge">challenge_hex tidak ditemukan atau kosong.</string>
     <string name="err_missing_nonce">nonce tidak ditemukan atau kosong.</string>
     <string name="err_challenge_non_hex">challenge_hex hanya boleh berisi karakter heksadesimal (0-9, a-f).</string>
-    <string name="err_challenge_length">challenge_hex harus tepat 128 karakter hex.</string>
+    <string name="err_challenge_length">challenge_hex harus tepat 64 karakter hex.</string>
     <string name="err_nonce_non_hex">nonce hanya boleh berisi karakter heksadesimal (0-9, a-f).</string>
-    <string name="err_nonce_length">nonce harus tepat 24 karakter hex.</string>
+    <string name="err_nonce_length">nonce harus tepat 32 karakter hex.</string>
     <string name="err_secret_invalid">Secret admin tidak boleh kosong.</string>
     <string name="err_generate_failed">Gagal menghitung signature HMAC-SHA256 secara lokal.</string>
 
