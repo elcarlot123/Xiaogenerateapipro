@@ -13,21 +13,12 @@ import java.util.Arrays
 class MainViewModel : ViewModel() {
   private val _uiState = MutableStateFlow(MainUiState())
   val uiState: StateFlow<MainUiState> = _uiState.asStateFlow()
-
   private var nextFeedbackToken = 1L
 
   fun onSecretChange(newValue: String) {
     _uiState.update { current ->
-      if (current.secret == newValue) {
-        current
-      } else {
-        // Clear any stale signature immediately whenever the secret changes
-        current.copy(
-          secret = newValue,
-          signature = null,
-          generationError = null,
-        )
-      }
+      if (current.secret == newValue) current
+      else current.copy(secret = newValue, signature = null, generationError = null)
     }
   }
 
@@ -37,13 +28,8 @@ class MainViewModel : ViewModel() {
 
   fun onChallengeInputChange(newValue: String) {
     val parsed = ChallengeParser.parse(newValue)
-    _uiState.update { current ->
-      current.copy(
-        rawChallengeInput = newValue,
-        parseResult = parsed,
-        signature = null,
-        generationError = null,
-      )
+    _uiState.update {
+      it.copy(rawChallengeInput = newValue, parseResult = parsed, signature = null, generationError = null)
     }
   }
 
@@ -68,10 +54,8 @@ class MainViewModel : ViewModel() {
   fun onGenerateSignature() {
     val current = _uiState.value
     if (!current.canGenerate) {
-      val error = when {
-        !current.isSecretValid -> ValidationError.SECRET_EMPTY
-        else -> current.parseResult.generalError ?: ValidationError.INVALID_LINE_FORMAT
-      }
+      val error = if (!current.isSecretValid) ValidationError.SECRET_EMPTY
+      else current.parseResult.generalError ?: ValidationError.INVALID_LINE_FORMAT
       _uiState.update { it.copy(generationError = error, signature = null) }
       return
     }
@@ -83,12 +67,7 @@ class MainViewModel : ViewModel() {
         challengeHex = current.parseResult.challengeHex,
         nonceHex = current.parseResult.nonceHex,
       )
-      _uiState.update {
-        it.copy(
-          signature = computed,
-          generationError = null,
-        )
-      }
+      _uiState.update { it.copy(signature = computed, generationError = null) }
     } catch (_: Exception) {
       _uiState.update {
         it.copy(
@@ -103,39 +82,16 @@ class MainViewModel : ViewModel() {
     }
   }
 
-  fun onSignatureCopied() {
-    emitFeedback(FeedbackEvent.SIGNATURE_COPIED)
-  }
+  fun onSignatureCopied() = emitFeedback(FeedbackEvent.SIGNATURE_COPIED)
 
   fun onClearAll() {
     _uiState.update { current ->
-      val hadContent =
-        current.secret.isNotEmpty() ||
-          current.rawChallengeInput.isNotEmpty() ||
-          current.signature != null
+      val hadContent = current.secret.isNotEmpty() ||
+        current.rawChallengeInput.isNotEmpty() || current.signature != null
       MainUiState(
         feedbackEvent = if (hadContent) FeedbackEvent.CLEARED else null,
         feedbackToken = if (hadContent) nextFeedbackToken++ else current.feedbackToken,
       )
-    }
-  }
-
-  /**
-   * Clears in-memory secret and computed signature when the Activity stops
-   * (leaving the screen or closing the app), keeping non-configuration lifecycle safe.
-   */
-  fun onAppStopped() {
-    _uiState.update { current ->
-      if (current.secret.isEmpty() && current.signature == null) {
-        current
-      } else {
-        current.copy(
-          secret = "",
-          isSecretVisible = false,
-          signature = null,
-          generationError = null,
-        )
-      }
     }
   }
 
@@ -148,12 +104,7 @@ class MainViewModel : ViewModel() {
   }
 
   private fun emitFeedback(event: FeedbackEvent) {
-    _uiState.update {
-      it.copy(
-        feedbackEvent = event,
-        feedbackToken = nextFeedbackToken++,
-      )
-    }
+    _uiState.update { it.copy(feedbackEvent = event, feedbackToken = nextFeedbackToken++) }
   }
 
   override fun onCleared() {
