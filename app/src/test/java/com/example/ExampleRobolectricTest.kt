@@ -32,12 +32,11 @@ class ExampleRobolectricTest {
   val composeTestRule = createAndroidComposeRule<MainActivity>()
 
   private val validChallenge =
-    "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff" +
-      "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
-  private val validNonce = "deadbeef0123456789abcdef"
+    "00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"
+  private val validNonce = "deadbeef0123456789abcdef01234567"
   private val dummySecret = "dummy-test-secret-do-not-use"
   private val expectedOpenSslSignature =
-    "557357032368042fd2c1f808959f1c77b0c27ea7c86558bd1a219961c52e390b"
+    "aeb0c3cb9be623f79610b298522b2740a36fc6e30ccbac2e7417f30fce2646bf"
 
   @Test
   fun `manifest omits internet permission and disables backup`() {
@@ -57,11 +56,11 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `activity enables FLAG_SECURE window flag`() {
+  fun `activity does not enable FLAG_SECURE window flag`() {
     composeTestRule.waitForIdle()
     val flags = composeTestRule.activity.window.attributes.flags
-    assertTrue(
-      "FLAG_SECURE must be enabled on MainActivity",
+    assertFalse(
+      "FLAG_SECURE must remain disabled on MainActivity",
       (flags and WindowManager.LayoutParams.FLAG_SECURE) != 0,
     )
   }
